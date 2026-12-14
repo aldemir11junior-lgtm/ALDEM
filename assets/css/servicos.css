@@ -168,3 +168,9 @@ html #contato .cta-title { color: #fff; }
 html #contato .cta-lead { color: #a9bdd6; }
 html #contato .cta-marquee span { -webkit-text-stroke: 1px rgba(140, 200, 255, 0.12); }
 html #contato .cta-marquee div:nth-child(2) span { -webkit-text-stroke-color: rgba(140, 200, 255, 0.08); }
+
+/* Portfólio com cinco projetos: uma linha só em telas largas; nas menores, quebra com a última linha centralizada */
+#projetos .pf-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+#projetos .pf-card { flex: 0 0 calc((100% - 4 * 18px) / 5); min-width: 0; }
+@media (max-width: 1080px) { #projetos .pf-card { flex-basis: calc((100% - 2 * 18px) / 3); } }
+@media (max-width: 760px) { #projetos .pf-card { flex-basis: calc((100% - 18px) / 2); } }
