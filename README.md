@@ -1,53 +1,72 @@
-# Aldem Gestão Estratégica — Site (HTML, CSS e JavaScript puros)
+# Aldem Gestão Estratégica — site
 
-Site estático, em azul forte e visual tecnológico. Não precisa instalar nada: sem Node, sem npm.
+Site estático em HTML, CSS e JavaScript puros (sem Node, sem npm).
+Publicado na Vercel a partir da branch `main` do GitHub, no endereço https://www.aldemgestao.com.br
 
 ## Estrutura
 
 ```
-index.html              página inicial (serviços, portfólio de projetos, método, sobre)
-assets/
-  css/styles.css        base: cores, tipografia, menu, botões, rodapé
-  css/effects.css       efeitos visuais, primeira tela, menu em cápsula
-  css/gestao.css        blocos da home, desafios, páginas de gestão, chamada final
-  js/script.js          menu do celular e destaque do item ativo
-  js/effects.js         partículas, revelar ao rolar, inclinação 3D, cursor, esteira
-  js/gestao.js          encaixe dos blocos, conexões da jornada, chamada final
-  img/                  logo-aldem.png, favicon.png, app-cover.png, email.png
-_referencias/           material de consulta (NÃO faz parte do site; não publicar)
+index.html                 página inicial (todas as seções)
+criacao-de-sites/          GERADO: índice e uma página por cidade (não editar à mão)
+_ferramentas/gerar-cidades.py   gera as páginas de cidade, sitemap.xml e robots.txt
+assets/css/                styles, effects, gestao, light, tema, servicos, contato, cidade
+assets/js/                 script.js, effects.js, gestao.js, tema.js
+assets/img/                logos, ícones e portfolio/ (capas dos projetos)
+favicon.ico                ícone da aba e do Google
+manifest.webmanifest       atalho no celular
+google09cc88aa8869584d.html   verificação do Google Search Console (não apagar)
 ```
 
-As páginas `.html` ficam na raiz e usam os arquivos de `assets/`. Se criar uma página nova, use os mesmos caminhos
-(`assets/css/styles.css`, `assets/css/effects.css`, `assets/js/script.js`, `assets/js/effects.js`).
+Os CSS são carregados nessa ordem, e o que vem depois vale mais:
+`styles → effects → gestao → light → tema → servicos → contato`.
+A maior parte dos ajustes recentes está em `tema.css`, `servicos.css` e `contato.css`.
+`cidade.css` é usado só pelo índice de cidades.
 
-## Como abrir
+## Seções da página inicial
 
-Dê dois cliques em `index.html`. Ele abre no navegador, sem servidor.
+| Ordem | Seção | id |
+|---|---|---|
+| 1 | Primeira tela | `inicio` |
+| 2 | Gestão externa (Site institucional, Landing page) | `servicos` |
+| 3 | Gestão interna (Aplicativo e automação, Painel de indicadores) | `servicos-int` |
+| 4 | Portfólio | `projetos` |
+| 5 | Método PDCA (linha do tempo) | `como-trabalhamos` |
+| 6 | Sobre | `sobre` |
+| 7 | Formulário de contato | `contato` |
 
-## Como editar no VS Code
+No rodapé ficam os ícones de WhatsApp, Instagram e e-mail.
 
-1. Abra o VS Code → Arquivo → Abrir Pasta → escolha a pasta do site.
-2. Textos e seções da página inicial: `index.html`.
-3. Tudo fica na `index.html`: portfólio na seção `#projetos` e o fluxo dos setores na seção `#decisao`.
-4. Cores e fontes: `assets/css/styles.css` (a paleta está no topo, em `:root`). O site inteiro usa a fonte Inter.
-5. Efeitos e animações: `assets/css/effects.css` e `assets/js/effects.js`.
-6. Salve e atualize o navegador (F5). A extensão "Live Server" atualiza sozinha.
+## Onde mudar
 
-## Onde mudar o que mais se altera
+- **Textos, cartões de serviço e portfólio:** `index.html`.
+- **Novo projeto no portfólio:** copie um bloco `<a class="pf-card">` e coloque a capa (1280×800) em `assets/img/portfolio/`.
+- **WhatsApp:** número `5567996896426` nos links `wa.me` da `index.html`, em `assets/js/tema.js` (formulário)
+  e em `_ferramentas/gerar-cidades.py`.
+- **Formulário:** não envia sozinho. Abre o WhatsApp com a mensagem pronta (`assets/js/tema.js`).
+- **Cidades e textos de cada cidade:** lista `CIDADES` em `_ferramentas/gerar-cidades.py`.
 
-- **Instagram:** o perfil é `@aldem.gestao`. O link fica no botão "Instagram" da chamada final de cada página
-  (`https://www.instagram.com/aldem.gestao/`). Para mudar, troque o `href` desse botão na `index.html`.
-- **WhatsApp:** o número `5567996896426` está no botão verde do topo e na chamada final (link `wa.me`).
-- **E-mail:** o botão "E-mail" abre o Gmail no navegador, já preenchido (link `mail.google.com`).
-- **Setores do fluxo:** na `index.html`, seção `#decisao`, blocos `<div class="wf-n wf-src">`.
-- **Cartões dos desafios:** na `index.html`, seção `#desafios`.
+## Depois de editar a `index.html`: regerar as cidades
 
-## Avisos
+As páginas de cidade são cópias da página inicial com textos adaptados. Rode na pasta do projeto:
 
-- As ilustrações das primeiras telas (jornada do cliente e fluxo de gestão) são **exemplos ilustrativos**,
-  com dados fictícios. Não representam resultados reais de clientes.
-- Os textos de serviços e metodologia são sugestões: ajuste para a realidade da empresa.
-- A montagem e a precificação do kit são feitas pelo comercial, fora do site.
-- Para o link compartilhado no WhatsApp/LinkedIn exibir imagem, adicione uma imagem e as tags `og:image` e
-  `og:url` (com o endereço final do site) no `<head>`.
-- A pasta `_referencias/` guarda o PDF de portfólio e uma imagem de exemplo, só para consulta. Não envie para o ar.
+```
+python _ferramentas/gerar-cidades.py https://www.aldemgestao.com.br
+```
+
+O gerador troca alguns textos da `index.html` pelo nome da cidade (tag e texto da primeira tela,
+chamada do contato). Se mudar essas frases, confira uma página de cidade depois de gerar.
+
+## Publicar
+
+```
+git add -A
+git commit -m "o que mudou"
+git push
+```
+
+A Vercel publica sozinha em poucos minutos. O repositório é público: não coloque senhas nem dados de clientes.
+
+## Como abrir no computador
+
+Abra `index.html` no navegador, ou use a extensão "Live Server" do VS Code.
+Os ícones usam caminho a partir da raiz, então só aparecem no Live Server ou no site publicado.
